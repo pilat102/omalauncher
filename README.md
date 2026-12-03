@@ -1,5 +1,7 @@
 # Omalauncher
 
+> **This is an unofficial fork.** It follows [SimonSchubert/omalauncher](https://github.com/SimonSchubert/omalauncher) (MIT, Simon Schubert and contributors) and adds GigaCode to the coding agents the launcher installs. It is not affiliated with or endorsed by Omalauncher’s author. Test APKs are built by `.github/workflows/fork-apk.yml` and published under this repository’s releases.
+
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
 optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
 system under proot, without root, and is its Wayland compositor: every Linux

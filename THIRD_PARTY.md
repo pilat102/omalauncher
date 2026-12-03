@@ -3,6 +3,13 @@
 The MIT license in [LICENSE](LICENSE) covers Omalauncher's own code and artwork.
 It does not cover the files below, which stay under their owners' terms.
 
+## This fork
+
+This repository is an unofficial fork of [SimonSchubert/omalauncher](https://github.com/SimonSchubert/omalauncher):
+its history, code and artwork come from there under the MIT license below. The changes this fork adds (GigaCode as a
+coding agent) stay MIT. The GigaCode CLI it installs is GigaCode's own product, downloaded from `gigacode.ru` by
+`app/src/main/assets/gigacode-install.sh` at the user's request; it is not bundled here, and its terms are GigaCode's.
+
 ## Coding agent logos
 
 `art/icons/agent-*.svg`, and the PNGs rendered from them in
