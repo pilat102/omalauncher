@@ -70,6 +70,7 @@
     <string name="linux_agent_devin">Coding-Agent von Cognition</string>
     <string name="linux_agent_amp">Coding-Agent von ampcode.com</string>
     <string name="linux_agent_commandcode">Coding-Agent von commandcode.ai</string>
+    <string name="linux_agent_gigacode">Coding-Agent von gigacode.ru</string>
 
     <string name="linux_welcome_title">omarchy auf deinem startbildschirm</string>
     <string name="linux_welcome_body">Die Themes und Hintergründe von Omarchy, deine Android-Apps und Widgets für den Startbildschirm. Arch Linux bringt Terminal-Apps und Coding-Agenten dazu, jetzt oder später in den Einstellungen.</string>

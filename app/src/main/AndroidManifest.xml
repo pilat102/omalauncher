@@ -334,6 +334,13 @@
             android:label="Command Code"
             android:targetActivity=".LinuxWindowActivity" />
 
+        <activity-alias
+            android:name=".GigacodeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_gigacode"
+            android:label="GigaCode"
+            android:targetActivity=".LinuxWindowActivity" />
+
         <!-- One task per owl app, named after it; launched with its file name in the intent's data. -->
         <activity
             android:name=".OwlAppActivity"

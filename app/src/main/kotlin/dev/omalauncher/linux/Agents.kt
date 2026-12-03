@@ -1,5 +1,6 @@
 package dev.omalauncher.linux
 
+import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.annotation.WorkerThread
@@ -56,10 +57,18 @@ data class OwnInstaller(
  */
 const val HERMES_CLEANUP = "rm -rf ~/.hermes/cache/pnpm ~/.hermes/cache/uv"
 
+const val GIGACODE_INSTALL = "sh /usr/local/bin/gigacode-install"
+
+const val GIGACODE_UPDATE =
+    "{ $GIGACODE_INSTALL && v=\$(cat ~/.local/opt/gigacode-cli/current-version.txt) && " +
+        "find ~/.local/opt/gigacode-cli -mindepth 1 -maxdepth 1 -type d ! -name \"\$v\" -exec rm -rf {} +; }"
+
 /**
  * Omarchy's agent list (omarchy-default-agent), limited to ones mise can install on arm64, plus Hermes,
  * which Omarchy also installs with Hermes's own installer.
  */
+private const val GIGACODE_ASSET = "gigacode-install.sh"
+
 val AGENTS =
     listOf(
         Agent("claude", "Claude Code", R.string.linux_agent_claude, "claude"),
@@ -134,6 +143,19 @@ val AGENTS =
         // From npm; every Amp release has a prerelease-style version (0.0.<n>-g<hash>), which mise skips unless told.
         Agent("amp", "Amp", R.string.linux_agent_amp, "amp[prerelease=true]", node = true),
         Agent("commandcode", "Command Code", R.string.linux_agent_commandcode, "npm:command-code"),
+        Agent(
+            "gigacode",
+            "GigaCode",
+            R.string.linux_agent_gigacode,
+            pkg = "",
+            own =
+                OwnInstaller(
+                    install = GIGACODE_INSTALL,
+                    update = GIGACODE_UPDATE,
+                    remove = "rm -rf ~/.local/opt/gigacode-cli ~/.local/bin/gigacode",
+                    done = ".local/opt/gigacode-cli/current-version.txt",
+                ),
+        ),
     )
 
 /**
@@ -202,6 +224,8 @@ fun agentInvocation(
         agentBin == "agy" && readOnly -> "$agentBin --mode plan -i $quoted"
         agentBin == "agy" -> "$agentBin -i $quoted"
         agentBin == "qwen" -> "qwen --prompt-interactive=$quoted"
+        agentBin == "gigacode" && readOnly -> "$agentBin --approval-mode plan -i $quoted"
+        agentBin == "gigacode" -> "$agentBin -i $quoted"
         agentBin == "kilo" -> "kilo --prompt=$quoted"
         agentBin == "kiro-cli" -> "kiro-cli chat -- $quoted"
         agentBin == "mcode" || agentBin == "devin" || agentBin == "commandcode" -> "$agentBin -- $quoted"
@@ -211,6 +235,7 @@ fun agentInvocation(
 }
 
 class AgentStore(
+    private val context: Context,
     private val proot: Proot,
     private val text: (Int, String) -> String,
     private val onChanged: () -> Unit,
@@ -305,7 +330,7 @@ class AgentStore(
             Managed.text(File(proot.applications, "agent-${agent.bin}.desktop"), Policy.Owned) {
                 "[Desktop Entry]\nType=Application\nName=${agent.name}\nTerminal=true\nExec=${agent.command}\nIcon=${bundledIcon("agent-${agent.bin}")}\n"
             }
-        } + codexConfig()
+        } + codexConfig() + installScript()
 
     /**
      * Codex starts a shared background server and reads its start time with `ps`; when that fails, Codex
@@ -327,6 +352,13 @@ class AgentStore(
             )
         }
 
+    private fun installScript() =
+        if (AGENTS.none { it.bin == "gigacode" }) {
+            emptyList()
+        } else {
+            listOf(Managed.asset(context, GIGACODE_ASSET, File(proot.rootfs, "usr/local/bin/gigacode-install"), Policy.Owned))
+        }
+
     private suspend fun run(
         agent: Agent,
         @StringRes action: Int,
@@ -346,3 +378,4 @@ class AgentStore(
         return ok
     }
 }
+

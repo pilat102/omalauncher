@@ -70,6 +70,7 @@
     <string name="linux_agent_devin">Cognition’ın kodlama ajanı</string>
     <string name="linux_agent_amp">ampcode.com’dan kodlama ajanı</string>
     <string name="linux_agent_commandcode">commandcode.ai’dan kodlama ajanı</string>
+    <string name="linux_agent_gigacode">gigacode.ru’dan kodlama ajanı</string>
 
     <string name="linux_welcome_title">ana ekranında omarchy</string>
     <string name="linux_welcome_body">Omarchy’nin temaları ve duvar kâğıtları, Android uygulamaların ve ana ekran widget’ları. Arch Linux terminal uygulamaları ve kodlama ajanları ekler; şimdi ya da daha sonra ayarlardan.</string>

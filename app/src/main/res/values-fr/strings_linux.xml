@@ -71,6 +71,7 @@
     <string name="linux_agent_devin">L’agent de code de Cognition</string>
     <string name="linux_agent_amp">Agent de code d’ampcode.com</string>
     <string name="linux_agent_commandcode">Agent de code de commandcode.ai</string>
+    <string name="linux_agent_gigacode">Agent de code de gigacode.ru</string>
 
     <string name="linux_welcome_title">omarchy sur ton écran d’accueil</string>
     <string name="linux_welcome_body">Les thèmes et fonds d’écran d’Omarchy, tes applis Android et des widgets pour l’écran d’accueil. Arch Linux ajoute des applis de terminal et des agents de code, maintenant ou plus tard dans les paramètres.</string>

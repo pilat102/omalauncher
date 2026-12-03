@@ -99,6 +99,7 @@
     <string name="linux_agent_devin">عامل برنامه‌نویسی Cognition</string>
     <string name="linux_agent_amp">عامل برنامه‌نویسی ampcode.com</string>
     <string name="linux_agent_commandcode">عامل برنامه‌نویسی commandcode.ai</string>
+    <string name="linux_agent_gigacode">عامل برنامه‌نویسی gigacode.ru</string>
 
     <!-- The first-run screen. -->
     <string name="linux_welcome_title">\u200fomarchy روی صفحه اصلی شما</string>

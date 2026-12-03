@@ -69,6 +69,7 @@
     <string name="linux_agent_devin">Cognition のエージェント</string>
     <string name="linux_agent_amp">ampcode.com のエージェント</string>
     <string name="linux_agent_commandcode">commandcode.ai のエージェント</string>
+    <string name="linux_agent_gigacode">gigacode.ru のエージェント</string>
 
     <string name="linux_welcome_title">ホーム画面に omarchy を</string>
     <string name="linux_welcome_body">Omarchy のテーマと壁紙、Android アプリ、そしてホーム画面のウィジェット。Arch Linux を追加すると、ターミナルアプリとコーディングエージェントも使えます。追加は今すぐでも、あとから設定でもできます。</string>

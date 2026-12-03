@@ -72,6 +72,7 @@
     <string name="linux_agent_devin">Агент для програмування від Cognition</string>
     <string name="linux_agent_amp">Агент для програмування від ampcode.com</string>
     <string name="linux_agent_commandcode">Агент для програмування від commandcode.ai</string>
+    <string name="linux_agent_gigacode">Агент для програмування від gigacode.ru</string>
 
     <string name="linux_welcome_title">omarchy на головному екрані</string>
     <string name="linux_welcome_body">Теми й шпалери Omarchy, ваші Android-додатки та віджети на головному екрані. Arch Linux додасть термінальні додатки та ШІ-агентів — зараз або пізніше в налаштуваннях.</string>

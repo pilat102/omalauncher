@@ -99,6 +99,7 @@
     <string name="linux_agent_devin">Cognition\'s coding agent</string>
     <string name="linux_agent_amp">Coding agent from ampcode.com</string>
     <string name="linux_agent_commandcode">Coding agent from commandcode.ai</string>
+    <string name="linux_agent_gigacode">Coding agent from gigacode.ru</string>
 
     <!-- The first-run screen. -->
     <string name="linux_welcome_title">omarchy on your home screen</string>

@@ -69,6 +69,7 @@
     <string name="linux_agent_devin">Agen coding dari Cognition</string>
     <string name="linux_agent_amp">Agen coding dari ampcode.com</string>
     <string name="linux_agent_commandcode">Agen coding dari commandcode.ai</string>
+    <string name="linux_agent_gigacode">Agen coding dari gigacode.ru</string>
 
     <string name="linux_welcome_title">omarchy di layar utamamu</string>
     <string name="linux_welcome_body">Tema dan wallpaper Omarchy, aplikasi Android-mu, dan widget layar utama. Arch Linux menambahkan aplikasi terminal dan agen coding, sekarang atau nanti di setelan.</string>

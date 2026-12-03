@@ -103,6 +103,7 @@
     <string name="linux_agent_devin">وكيل البرمجة من Cognition</string>
     <string name="linux_agent_amp">وكيل برمجة من ampcode.com</string>
     <string name="linux_agent_commandcode">وكيل برمجة من commandcode.ai</string>
+    <string name="linux_agent_gigacode">وكيل برمجة من gigacode.ru</string>
 
     <!-- The first-run screen. -->
     <string name="linux_welcome_title">شاشتك الرئيسية بطابع omarchy</string>

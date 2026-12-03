@@ -71,6 +71,7 @@
     <string name="linux_agent_devin">Agente de programação da Cognition</string>
     <string name="linux_agent_amp">Agente de programação do ampcode.com</string>
     <string name="linux_agent_commandcode">Agente de programação do commandcode.ai</string>
+    <string name="linux_agent_gigacode">Agente de programação do gigacode.ru</string>
 
     <string name="linux_welcome_title">omarchy na sua tela inicial</string>
     <string name="linux_welcome_body">Os temas e papéis de parede do Omarchy, seus apps Android e widgets na tela inicial. O Arch Linux traz apps de terminal e agentes de programação, agora ou depois nas configurações.</string>
