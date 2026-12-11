@@ -6,58 +6,60 @@ BASE_URL='https://gigacode.ru'
 MANIFEST="$BASE_URL/jarvis/versions"
 ROOT="$HOME/.local/opt/gigacode-cli"
 BIN="$HOME/.local/bin"
+TYPE='CLI_LINUX'
 
 case "$(uname -m)" in
-  x86_64|amd64) TYPE='CLI_LINUX' ;;
-  aarch64|arm64) TYPE='CLI_MAC_ARM64' ;;
-  *) echo "gigacode: unsupported architecture $(uname -m)" >&2; exit 1 ;;
+  aarch64|arm64) ARM=1 ;;
+  *) ARM=0 ;;
 esac
 
-fetch_manifest() {
-  if command -v curl >/dev/null 2>&1; then curl -fsSL "$MANIFEST"
-  elif command -v wget >/dev/null 2>&1; then wget -qO- "$MANIFEST"
-  else return 1; fi
-}
-
-pick() {
-  python3 -c '
-import json, sys
-entries = json.load(sys.stdin)
-kind, wanted = sys.argv[1], sys.argv[2]
-cands = [e for e in entries if e.get("type") == kind and e.get("download")]
-if wanted:
-    cands = [e for e in cands if e.get("version") == wanted]
-else:
-    def key(e):
-        return [int(p) if p.isdigit() else 0 for p in str(e.get("version", "")).split(".")[:3]]
-    cands.sort(key=key)
-if not cands:
-    sys.exit(1)
-print(cands[-1]["version"], cands[-1]["download"])
-' "$1" "$2"
-}
-
-download() {
-  if command -v curl >/dev/null 2>&1; then curl -fsSL "$1" -o "$2"
-  else wget -qO "$2" "$1"; fi
-}
-
-manifest="$(fetch_manifest)" || { echo "gigacode: cannot reach $MANIFEST" >&2; exit 1; }
-
-pick_one="$TYPE"${GIGACODE_VERSION:-}
-line="$(printf '%s' "$manifest" | pick "$TYPE" "${GIGACODE_VERSION:-}")" || {
-  echo "gigacode: no client for $TYPE in the versions manifest" >&2
+fail() {
+  echo "gigacode: $1" >&2
   exit 1
 }
-version="${line%% *}"
-url="${line#* }"
 
-tmp="$(mktemp -d)" || exit 1
-trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-download "$url" "$tmp/client.tar.gz" || { echo "gigacode: download failed" >&2; exit 1; }
-tar -xzf "$tmp/client.tar.gz" -C "$tmp" || { echo "gigacode: cannot extract the archive" >&2; exit 1; }
-payload="$tmp/gigacode"
-[ -f "$payload/lib/cli-entry.js" ] || { echo "gigacode: unexpected archive layout" >&2; exit 1; }
+fetch() {
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$1" -o "$2"
+  elif command -v wget >/dev/null 2>&1; then wget -qO "$2" "$1"
+  else fail "no curl or wget"
+  fi
+}
+
+manifest="$(mktemp)" || exit 1
+archive="$(mktemp)" || exit 1
+unpacked="$(mktemp -d)" || exit 1
+trap 'rm -rf "$manifest" "$archive" "$unpacked"' EXIT HUP INT TERM
+
+fetch "$MANIFEST" "$manifest" || fail "cannot reach $MANIFEST"
+
+command -v jq >/dev/null 2>&1 || {
+  pacman -S --noconfirm jq >/dev/null 2>&1 || fail "cannot install jq"
+}
+
+line="$(jq -r --arg t "$TYPE" '
+  [.[] | select(.type == $t and (.download // "") != "")]
+  | sort_by(.version | split(".") | map(tonumber? // 0))
+  | last
+  | "\(.version)\t\(.download)"' "$manifest" 2>/dev/null)" || fail "cannot read the versions manifest"
+
+[ -n "$line" ] && [ "${line#*	}" != "$line" ] || fail "no $TYPE build in the versions manifest"
+version="${line%%	*}"
+url="${line#*	}"
+
+fetch "$url" "$archive" || fail "cannot download $version"
+tar -xzf "$archive" -C "$unpacked" || fail "cannot extract the archive"
+payload="$unpacked/gigacode"
+[ -f "$payload/lib/cli-entry.js" ] || fail "unexpected archive layout"
+
+if [ "$ARM" = 1 ]; then
+  if ! command -v node >/dev/null 2>&1; then
+    pacman -S --noconfirm nodejs >/dev/null 2>&1 || fail "cannot install nodejs"
+  fi
+  command -v node >/dev/null 2>&1 || fail "no node to run GigaCode"
+  rm -f "$payload/runtime/node/bin/node"
+  ln -s "$(command -v node)" "$payload/runtime/node/bin/node"
+  rm -rf "$payload/native/keytar" "$payload/lib/node_modules/keytar"
+fi
 
 mkdir -p "$ROOT" "$BIN"
 rm -rf "$ROOT/$version"
